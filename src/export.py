@@ -1,5 +1,6 @@
 from pathlib import Path
 import viite
+import re
 
 
 class Export:
@@ -28,9 +29,41 @@ class Export:
 
         with open(filepath, "a", encoding="utf-8") as file:
             file.write(content)
-'''
-viiteolio = viite.Viite("article", "key", "Author", "Title", 2026)
 
-# tiedoston testiajo, poistoon myöhemmin
-Export.writeBib(viiteolio)         
-'''
+
+    @staticmethod
+    def findBibEntry(key):
+        
+        root = Path(__file__).resolve().parent.parent
+        
+        filepath = root / "viitetiedosto.bib"
+
+        with open(filepath, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        pattern = r'@\w+\s*\{\s*' + re.escape(key) + r'\s*,'
+
+        #avaimen isoilla/pienillä kirjaimilla ei väliä
+        match = re.search(pattern, content, re.IGNORECASE)
+
+        if not match:
+            return None
+
+        start = match.start()
+        depth = 0
+
+        for i in range(start, len(content)):
+
+            if content[i] == '{':
+                depth += 1
+
+            elif content[i] == '}':
+                depth -= 1
+
+                if depth == 0:
+                    return content[start:i + 1]
+
+        return None
+
+#testi toimiiko osaako hakea merkkijonon viitetiedostosta avaimen perusteella
+print(Export.findBibEntry("34r"))
