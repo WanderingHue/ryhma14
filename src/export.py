@@ -5,8 +5,10 @@ import re
 
 class Export:
 
-    @staticmethod
-    def writeBib(reference):
+    def __init__(self):
+        self.filepath = self.getFilePath()
+
+    def writeBib(self, reference):
        
         content = f"""@{reference.type}{{{reference.key},
     author = {{{reference.author}}},
@@ -23,22 +25,17 @@ class Export:
 
         # tässä varmistetaan, että viitetiedosto menee juurihakemistoon,
         # siis tarkkana, jos projektin rakenne muuttuu
-        root = Path(__file__).resolve().parent.parent
-
-        filepath = root / "viitetiedosto.bib"
-
-        with open(filepath, "a", encoding="utf-8") as file:
+        with open(self.filepath, "a", encoding="utf-8") as file:
             file.write(content)
 
 
-    @staticmethod
-    def findBibEntry(key):
-        
+    def getFilePath(self):
         root = Path(__file__).resolve().parent.parent
-        
-        filepath = root / "viitetiedosto.bib"
+        return root / "viitetiedosto.bib"
 
-        with open(filepath, "r", encoding="utf-8") as f:
+
+    def findBibEntry(self, key):
+        with open(self.filepath, "r", encoding="utf-8") as f:
             content = f.read()
 
         pattern = r'@\w+\s*\{\s*' + re.escape(key) + r'\s*,'
@@ -64,6 +61,3 @@ class Export:
                     return content[start:i + 1]
 
         return None
-
-#testi toimiiko osaako hakea merkkijonon viitetiedostosta avaimen perusteella
-print(Export.findBibEntry("34r"))

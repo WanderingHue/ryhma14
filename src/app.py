@@ -16,6 +16,7 @@ def main():
 
     # Export olio
     export = Export()
+    print(export.findBibEntry("34r"))
 
     while True:
         action = query.ask_action(actions)
