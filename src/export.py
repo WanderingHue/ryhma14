@@ -1,5 +1,4 @@
 from pathlib import Path
-import viite
 import re
 
 
@@ -22,9 +21,7 @@ class Export:
 }}
 
 """
-
-        # tässä varmistetaan, että viitetiedosto menee juurihakemistoon,
-        # siis tarkkana, jos projektin rakenne muuttuu
+        
         with open(self.filepath, "a", encoding="utf-8") as file:
             file.write(content)
 
@@ -61,3 +58,7 @@ class Export:
                     return content[start:i + 1]
 
         return None
+
+#testausta
+viite = Export()
+print(viite.findBibEntry("avain"))
