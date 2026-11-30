@@ -1,6 +1,5 @@
 class Viite:
 
-    # aika monta parametria, halutaanko erilliset luokat?
     # tyyppien omat parametrit oletusarvoilla none
     # inproceedings: booktitle
     # article: journal, volume, pages
@@ -12,7 +11,7 @@ class Viite:
         self.title = title
         self.year = year
 
-        #näitä ei nyt lisätä jos ei anneta arvoa
+        #näitä ei nyt lisätä jos ei anneta arvoa konstruktorille
         if booktitle is not None:
             self.booktitle = booktitle
 
@@ -27,6 +26,14 @@ class Viite:
 
         if publisher is not None:
             self.publisher = publisher
+
+    def update(self, attribute, new_value):
+        #tarkistetaan että attribuutti löytyy
+        if not hasattr(self, attribute):
+            raise AttributeError(f"No value found for '{attribute}'")
+
+        setattr(self, attribute, new_value)
+        return self
 
     # ei vielä osaa printata inproceedings tyyppiä, muutenkin vähän tyhmä toteutus vielä
     def print(self):

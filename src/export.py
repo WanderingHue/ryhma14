@@ -108,11 +108,14 @@ class Export:
             fields.get("pages"),
             fields.get("publisher")
         )
-
+'''
 #testausta
 export = Export()
 merkkijono = export.findBibEntry("avain")
 print(merkkijono)
 viiteolio = export.bibStringToObject(merkkijono)
 print(viiteolio.title)
-
+viiteolio.update("title", "uusi title, eli onnistui muokkaus")
+print(viiteolio.title)
+export.writeBib(viiteolio)
+'''
