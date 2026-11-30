@@ -1,4 +1,5 @@
 from pathlib import Path
+#import viite
 import re
 
 
@@ -9,18 +10,33 @@ class Export:
 
     def writeBib(self, reference):
        
-        content = f"""@{reference.type}{{{reference.key},
-    author = {{{reference.author}}},
-    title = {{{reference.title}}},
-    year = {{{reference.year}}},
-    booktitle = {{{reference.booktitle}}},
-    journal = {{{reference.journal}}},
-    volume = {{{reference.volume}}},
-    pages = {{{reference.pages}}},
-    publisher = {{{reference.publisher}}}
-}}
+        content = f"@{reference.type}{{{reference.key},\n"
 
-"""
+        if hasattr(reference, "author"):
+            content += f"    author = {{{reference.author}}},\n"
+
+        if hasattr(reference, "title"):
+            content += f"    title = {{{reference.title}}},\n"
+
+        if hasattr(reference, "year"):
+            content += f"    year = {{{reference.year}}},\n"
+
+        if hasattr(reference, "booktitle"):
+            content += f"    booktitle = {{{reference.booktitle}}},\n"
+
+        if hasattr(reference, "journal"):
+            content += f"    journal = {{{reference.journal}}},\n"
+
+        if hasattr(reference, "volume"):
+            content += f"    volume = {{{reference.volume}}},\n"
+
+        if hasattr(reference, "pages"):
+            content += f"    pages = {{{reference.pages}}},\n"
+
+        if hasattr(reference, "publisher"):
+            content += f"    publisher = {{{reference.publisher}}},\n"
+
+        content = content.rstrip(",\n") + "\n}\n\n"
         
         with open(self.filepath, "a", encoding="utf-8") as file:
             file.write(content)
@@ -59,6 +75,3 @@ class Export:
 
         return None
 
-#testausta
-viite = Export()
-print(viite.findBibEntry("avain"))

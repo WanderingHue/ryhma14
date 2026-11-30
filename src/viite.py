@@ -11,11 +11,22 @@ class Viite:
         self.author = author
         self.title = title
         self.year = year
-        self.booktitle = booktitle
-        self.journal = journal
-        self.volume = volume
-        self.pages = pages
-        self.publisher = publisher
+
+        #näitä ei nyt lisätä jos ei anneta arvoa
+        if booktitle is not None:
+            self.booktitle = booktitle
+
+        if journal is not None:
+            self.journal = journal
+
+        if volume is not None:
+            self.volume = volume
+
+        if pages is not None:
+            self.pages = pages
+
+        if publisher is not None:
+            self.publisher = publisher
 
     # ei vielä osaa printata inproceedings tyyppiä, muutenkin vähän tyhmä toteutus vielä
     def print(self):
