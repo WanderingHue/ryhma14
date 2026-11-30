@@ -1,5 +1,5 @@
 from pathlib import Path
-#import viite
+import viite
 import re
 
 
@@ -9,18 +9,14 @@ class Export:
         self.filepath = self.getFilePath()
 
     def writeBib(self, reference):
-       
-        content = f"@{reference.type}{{{reference.key},\n"
 
-        if hasattr(reference, "author"):
-            content += f"    author = {{{reference.author}}},\n"
-
-        if hasattr(reference, "title"):
-            content += f"    title = {{{reference.title}}},\n"
-
-        if hasattr(reference, "year"):
-            content += f"    year = {{{reference.year}}},\n"
-
+        content = f"""@{reference.type}{{{reference.key},
+    author = {{{reference.author}}},
+    title = {{{reference.title}}},
+    year = {{{reference.year}}},
+"""
+        
+        #kirjoitetaan sisöltö viitetiedostoon vain jos arvo on olemassa
         if hasattr(reference, "booktitle"):
             content += f"    booktitle = {{{reference.booktitle}}},\n"
 
@@ -74,4 +70,49 @@ class Export:
                     return content[start:i + 1]
 
         return None
+
+
+    def bibStringToObject(self, bib_string):
+        header = re.search(r'@(\w+)\s*\{\s*([^,]+),', bib_string)
+
+        if not header:
+            return None
+
+        type = header.group(1)
+        key = header.group(2).strip()
+        
+        fields = {}
+        pattern = r'(\w+)\s*=\s*\{(.*?)\}'
+        matches = re.findall(pattern, bib_string, re.DOTALL)
+
+        for field, value in matches:
+            value = value.strip()
+
+            #mukaan tulleet "None" -merkkijonot muokataan None-arvoiksi
+            #tätä ei varmaan tarvita valmiissa ohjelmassa mutta meillä on toistaiseksi
+            #viitetiedostossa "None" -merkkijonoja
+            if value.lower() == "none":
+                value = None
+
+            fields[field.lower()] = value
+
+        return viite.Viite(
+            type,
+            key,
+            fields.get("author"),
+            fields.get("title"),
+            fields.get("year"),
+            fields.get("booktitle"),
+            fields.get("journal"),
+            fields.get("volume"),
+            fields.get("pages"),
+            fields.get("publisher")
+        )
+
+#testausta
+export = Export()
+merkkijono = export.findBibEntry("avain")
+print(merkkijono)
+viiteolio = export.bibStringToObject(merkkijono)
+print(viiteolio.title)
 
