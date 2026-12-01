@@ -108,6 +108,69 @@ class Export:
             fields.get("pages"),
             fields.get("publisher")
         )
+
+    def get_all(self):
+        viite_list = []
+        viite_dict = {}
+
+        with open(self.filepath, "r", encoding="utf-8") as f:
+            content = f.read()
+
+
+        start = 0
+        end = 0
+        while True:
+            # Haetaan tyyppi.
+            start = content.find('@', start) + 1
+
+            # Jos ei löydy, lopeta. Huomioi -1 + 1 = 0
+            if start == 0:
+                break
+
+            # Muuten ota tyyppi.
+            end = content.find('{', start)
+            type_tmp = content[start:end]
+
+            # Avain ensin
+            start = end + 1
+            end = content.find(',', start)
+            viite_dict["Key"] = content[start:end]
+
+            #Sitten tyyppi
+            viite_dict["Type"] = type_tmp
+
+            while True:
+                # Seuraavasta rivistä attribuutin nimi
+                start = content.find('\n', end) + 1
+                end = content.find('=', start)
+                attribute = content[start:end].strip()
+
+                # Etsi arvo
+                start = content.find('{', end) + 1
+                end = content.find('}', start)
+                value = content[start:end].strip()
+
+                # Lisää attribuutti-arvo pari.
+                viite_dict[attribute] = value
+
+                # Jos hakasulkeesta seuraava merkki ei ole pilkku,
+                # Kaikki arvot on käyty.
+                if content[end + 1] != ',':
+                    viite_list.append(viite_dict.copy())
+                    viite_dict.clear()
+                    break
+
+        return viite_list
+
+
+
+
+
+
+
+
+
+
 '''
 #testausta
 export = Export()
