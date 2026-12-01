@@ -35,13 +35,29 @@ def main():
             export.writeBib(viite)
 
         if action == "remove":
-            to_remove = query.action_remove(examples)
 
         if action == "edit":
-            to_edit = query.action_edit(examples)
+            '''
+            ref_list = export.get_all()
+            query.edit_notice()
+            while True:
+                to_edit = query.action_edit(ref_list)
+                if to_edit == "done":
+                    break
+                viite = export.bibStringToObject(export.findBibEntry(to_edit))
+                while True:
+                    attr = query.choose_attr(viite)
+                    if attr == "done":
+                        break
+                    new_value = query.new_value()
+                    if attr == "cancel":
+                        break
+                    viite.update(attr, new_value)
 
+            export.writeBib(viite)
+            '''
         if action == "list":
-            query.action_list(examples)
+            query.action_list(export.get_all())
         
         '''
         if action == "export":
