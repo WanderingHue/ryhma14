@@ -86,7 +86,7 @@ class Query:
 
     ## Funktio editoinnille.
     def action_edit(self, ref_list):
-            return self.action_choose(ref_list)
+            return self.action_choose("edit", ref_list)
 
     def choose_attr(self, viite):
         viite.print()

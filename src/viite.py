@@ -35,12 +35,12 @@ class Viite:
         setattr(self, attribute, new_value)
         return self
 
-    # ei vielä osaa printata inproceedings tyyppiä, muutenkin vähän tyhmä toteutus vielä
+    # voisi parantaa herjaamalla jos tyyppi ei ole "article", "book" tai "inproceedings"
     def print(self):
-        if self.type == "Artikkeli":
+        if self.type == "article":
             print(f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.journal}, {self.volume}, {self.pages}")
         else: 
-            if self.type == "Kirja":
+            if self.type == "book":
                 print(f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.publisher}")            
             else: # jos tyyppi on "inproceedings".
                 print(f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.booktitle}")

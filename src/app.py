@@ -34,11 +34,14 @@ def main():
             #examples.append(viite)
             export.writeBib(viite)
 
+        # löytää jo poistettavan viitteen, itse poistaminen puuttuu
         if action == "remove":
-            to_remove = query.action_remove(["placeholder"])
+            ref_list = export.get_all()
+            to_remove = query.action_remove(ref_list)
+            viite = export.bibStringToObject(export.findBibEntry(to_remove))
 
         if action == "edit":
-            '''
+            #'''
             ref_list = export.get_all()
             query.edit_notice()
             while True:
@@ -56,7 +59,7 @@ def main():
                     viite.update(attr, new_value)
 
             export.writeBib(viite)
-            '''
+            #'''
         if action == "list":
             query.action_list(export.get_all())
         
