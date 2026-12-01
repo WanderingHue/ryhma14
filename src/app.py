@@ -35,6 +35,7 @@ def main():
             export.writeBib(viite)
 
         if action == "remove":
+            to_remove = query.action_remove(["placeholder"])
 
         if action == "edit":
             '''
