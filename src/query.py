@@ -66,19 +66,34 @@ class Query:
 
     ## Funktio listaus toiminnolle.
     def action_list(self, ref_list):
-        print("-----------------------------------\n")
+        print("\n")
         # Tulostetaan kukin viite kerrallaan
-        i = 1
-        for ref in ref_list:
-            print(f"{i}|")
-            ref.print()
+        for viite in ref_list:
+            for (key, value) in viite.items():
+                if value is None:
+                    continue
+                if key is "Key":
+                    print(f"-----{value}------")
+                else:
+                    print(f"{key}: {value}")
+
             print("\n")
-            i += 1
 
-    ## Funktio editoinnille
+
+    def edit_notice (self):
+        print("During editing type 'cancel', to change nothing\n" +
+              "Or, type 'done' anytime to finish editing.\n")
+
+    ## Funktio editoinnille.
     def action_edit(self, ref_list):
-        return self.action_choose("edit", ref_list)
+            return self.action_choose(ref_list)
 
+    def choose_attr(self, viite):
+        viite.print()
+        return input("Which attribute to edit?\n> ")
+
+    def new_value(self):
+        return input("What's the new value?\n> ")
 
     ## Tarkistaa, että vastaus on kokonaisluku.
     ## Jos ei, niin kysyy uutta kokonaislukua
