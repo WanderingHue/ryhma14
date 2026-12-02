@@ -48,6 +48,7 @@ def main():
                 to_edit = query.action_edit(ref_list)
                 if to_edit == "done":
                     break
+                vanha_viite = export.findBibEntry(to_edit)
                 viite = export.bibStringToObject(export.findBibEntry(to_edit))
                 while True:
                     attr = query.choose_attr(viite)
@@ -59,6 +60,7 @@ def main():
                     viite.update(attr, new_value)
 
             export.writeBib(viite)
+            export.remove(vanha_viite)
             #'''
         if action == "list":
             query.action_list(export.get_all())
