@@ -89,7 +89,8 @@ class Query:
             return self.action_choose("edit", ref_list)
 
     def choose_attr(self, viite):
-        viite.print()
+        # viite.print()
+        print(viite.print())
         return input("Which attribute to edit?\n> ")
 
     def new_value(self):
