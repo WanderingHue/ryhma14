@@ -69,4 +69,5 @@ def main():
         if action == "export":
             export.writeBib(Viite("Kirja", "avain", "Kissa", "Kissan arki", 2014))
         '''
-main()
+if __name__ == "__main__":
+    main()

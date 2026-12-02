@@ -5,3 +5,7 @@ __pycache__/
 *.tmp
 .coverage
 *.kate-swp
+output.xml
+log.html
+report.html
+test.bib
