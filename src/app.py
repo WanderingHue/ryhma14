@@ -34,12 +34,12 @@ def main():
             #examples.append(viite)
             export.writeBib(viite)
 
-        # löytää jo poistettavan viitteen, itse poistaminen puuttuu
         if action == "remove":
             ref_list = export.get_all()
             to_remove = query.action_remove(ref_list)
-            viite = export.bibStringToObject(export.findBibEntry(to_remove))
-
+            viite = export.findBibEntry(to_remove)
+            export.remove(viite)
+            
         if action == "edit":
             #'''
             ref_list = export.get_all()

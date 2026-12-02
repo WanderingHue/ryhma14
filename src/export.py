@@ -162,7 +162,20 @@ class Export:
 
         return viite_list
 
+    # viite on tässä merkkijono, ei viiteolio.
+    # korvaa bib-tiedostosta viitettä vastaavan merkkijonon tyhjällä.
+    # poistaa tiedostosta kaikki viitettä vastaavat merkkijonot,
+    # eli normi tilanteessa vain yhden (muokkauksen jälkeen tietysti erilainen).
+    # jättää tiedostoon vielä pari ylimääräistä tyhjää riviä
+    # poistetun viitemerkkijonon kohdalle.
+    def remove(self, viite):
+        with open(self.filepath, "r", encoding="utf-8") as file:
+            content = file.read()
 
+        content = content.replace(viite, "")
+
+        with open(self.filepath, "w", encoding="utf-8") as file:
+            file.write(content)
 
 
 
