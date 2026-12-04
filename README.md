@@ -10,7 +10,7 @@ Ohjelma viitteiden hallintaan
  - Ohjelman osat integroitu
 
 [![CI](https://github.com/WanderingHue/ryhma14/actions/workflows/main.yml/badge.svg)](https://github.com/WanderingHue/ryhma14/actions/workflows/main.yml)
-
+[![codecov](https://codecov.io/gh/WanderingHue/ryhma14/graph/badge.svg?token=TbYi2rU8la)](https://codecov.io/gh/WanderingHue/ryhma14)
 ## Asennus/käyttöohje
 
 1. Asenna [uv](https://docs.astral.sh/uv/)
