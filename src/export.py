@@ -7,7 +7,11 @@ class Export:
 
     def __init__(self):
         self.filepath = self.getFilePath()
-
+    
+    
+    '''
+    kirjoittaa viitteen tiedot viitetiedostoon annetun viiteolion perusteella
+    '''
     def writeBib(self, reference):
 
         content = f"""@{reference.type}{{{reference.key},
@@ -38,11 +42,19 @@ class Export:
             file.write(content)
 
 
+    '''
+    haetaan viitetiedoston sijainti, varmistetaan oikea sijainti, 
+    vaikka ajettaisiin mistä tahansa sijainnista
+    '''
     def getFilePath(self):
         root = Path(__file__).resolve().parent.parent
         return root / "viitetiedosto.bib"
 
 
+    '''
+    hakee viitetiedostosta yhden viitepalikan viiteavaimen perusteella,
+    palauttaa haetun viitepalikan merkkijonona
+    '''
     def findBibEntry(self, key):
         with open(self.filepath, "r", encoding="utf-8") as f:
             content = f.read()
@@ -72,6 +84,9 @@ class Export:
         return None
 
 
+    '''
+    muutetaan viitetiedostosta haettu merkkijono takaisin viiteolioksi, palautetaan olio
+    '''
     def bibStringToObject(self, bib_string):
         header = re.search(r'@(\w+)\s*\{\s*([^,]+),', bib_string)
 
@@ -108,6 +123,7 @@ class Export:
             fields.get("pages"),
             fields.get("publisher")
         )
+
 
     def get_all(self):
         viite_list = []
