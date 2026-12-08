@@ -7,6 +7,35 @@ class Export:
 
     def __init__(self):
         self.filepath = self.getFilePath()
+
+    '''
+    muuttaa viiteolion merkkijonoksi
+    '''
+    def object_to_string(self, reference):
+        content = f"""@{reference.type}{{{reference.key},
+    author = {{{reference.author}}},
+    title = {{{reference.title}}},
+    year = {{{reference.year}}},
+"""
+
+        #kirjoitetaan sisöltö viitetiedostoon vain jos arvo on olemassa
+        if hasattr(reference, "booktitle"):
+            content += f"    booktitle = {{{reference.booktitle}}},\n"
+                
+        if hasattr(reference, "journal"):
+            content += f"    journal = {{{reference.journal}}},\n"
+                
+        if hasattr(reference, "volume"):
+            content += f"    volume = {{{reference.volume}}},\n"
+                
+        if hasattr(reference, "pages"):
+            content += f"    pages = {{{reference.pages}}},\n"
+                
+        if hasattr(reference, "publisher"):
+            content += f"    publisher = {{{reference.publisher}}},\n"
+                
+        content = content.rstrip(",\n") + "\n}\n\n"
+        return content
     
     
     '''
@@ -14,29 +43,7 @@ class Export:
     '''
     def writeBib(self, reference):
 
-        content = f"""@{reference.type}{{{reference.key},
-    author = {{{reference.author}}},
-    title = {{{reference.title}}},
-    year = {{{reference.year}}},
-"""
-        
-        #kirjoitetaan sisöltö viitetiedostoon vain jos arvo on olemassa
-        if hasattr(reference, "booktitle"):
-            content += f"    booktitle = {{{reference.booktitle}}},\n"
-
-        if hasattr(reference, "journal"):
-            content += f"    journal = {{{reference.journal}}},\n"
-
-        if hasattr(reference, "volume"):
-            content += f"    volume = {{{reference.volume}}},\n"
-
-        if hasattr(reference, "pages"):
-            content += f"    pages = {{{reference.pages}}},\n"
-
-        if hasattr(reference, "publisher"):
-            content += f"    publisher = {{{reference.publisher}}},\n"
-
-        content = content.rstrip(",\n") + "\n}\n\n"
+        content = self.object_to_string(reference)
         
         with open(self.filepath, "a", encoding="utf-8") as file:
             file.write(content)
