@@ -59,8 +59,10 @@ def main():
                         break
                     viite.update(attr, new_value)
 
-            export.writeBib(viite)
-            export.remove(vanha_viite)
+            export.edit(viite, vanha_viite)
+
+            #export.writeBib(viite)
+            #export.remove(vanha_viite)
             #'''
         if action == "list":
             query.action_list(export.get_all())

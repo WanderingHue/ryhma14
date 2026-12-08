@@ -34,7 +34,7 @@ class Export:
         if hasattr(reference, "publisher"):
             content += f"    publisher = {{{reference.publisher}}},\n"
                 
-        content = content.rstrip(",\n") + "\n}\n\n"
+        content = content.rstrip(",\n") + "\n}\n"
         return content
     
     
@@ -86,7 +86,7 @@ class Export:
                 depth -= 1
 
                 if depth == 0:
-                    return content[start:i + 1]
+                    return content[start:i + 1] + "\n"
 
         return None
 
@@ -131,6 +131,17 @@ class Export:
             fields.get("publisher")
         )
 
+    
+    def edit(self, reference, old_content):
+        new_content = self.object_to_string(reference)
+
+        with open(self.filepath, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        content = content.replace(old_content, new_content)
+
+        with open(self.filepath, "w", encoding="utf-8") as f:
+            f.write(content)
 
     def get_all(self):
         viite_list = []
