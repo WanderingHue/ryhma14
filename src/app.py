@@ -33,12 +33,14 @@ def main():
             
             #examples.append(viite)
             export.writeBib(viite)
+            export.add_newlines()
 
         if action == "remove":
             ref_list = export.get_all()
             to_remove = query.action_remove(ref_list)
             viite = export.findBibEntry(to_remove)
             export.remove(viite)
+            export.add_newlines()
             
         if action == "edit":
             #'''
