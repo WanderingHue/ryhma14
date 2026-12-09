@@ -1,10 +1,10 @@
 from query import Query
 from viite import Viite
 from export import Export
-
+import operator
 
 def main():
-    actions = ["add", "remove", "edit", "list", "export", "exit"]
+    actions = ["add", "remove", "edit", "list", "search", "exit"]
     viite = None
 
     # Kyselyolio
@@ -69,9 +69,39 @@ def main():
         if action == "list":
             query.action_list(export.get_all())
         
-        '''
-        if action == "export":
-            export.writeBib(Viite("Kirja", "avain", "Kissa", "Kissan arki", 2014))
-        '''
+
+        if action == "search":
+            compare = {
+                "<": operator.lt,
+                ">": operator.gt,
+                "<=": operator.le,
+                ">=": operator.ge,
+                "=": operator.eq,
+            }
+
+            viitteet = export.get_all()
+            args = query.action_search()
+
+            matching = []
+
+            if args["tag"] in ["Year", "Volume", "Pages"]:
+                condition = args["condition"]
+                num1 = args["num1"]
+                num2 = args["num2"]
+
+                for item in viitteet:
+                    viite_arvo = int(item[args["tag"]])
+
+                    if compare[condition](viite_arvo, num1):
+                        matching.append(viite)
+                    if args["condition"] == "Between" and viite_arvo in range(num1, num2):
+                        matching.append(item)
+            else:
+                for item in viitteet:
+                    viite_arvo = item[args["tag"]]
+                    if args["input"] == viite_arvo:
+                        matching.append(item)
+
+            query.action_list(matching)
 if __name__ == "__main__":
     main()

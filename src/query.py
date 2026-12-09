@@ -10,11 +10,12 @@ class Query:
 
 
     def ask_action(self, actions):
-        query = f"What would you like to do? {self.actions}\n> "
+        print(f"Available actions: [{', '.join(actions)}]\n")
+        query = f"What would you like to do?\n> "
         action = input(query)
 
         if action not in self.actions:
-            print("Unknown action")
+            print("[Unknown action]\n")
             return False
         return action
 
@@ -22,7 +23,7 @@ class Query:
     ## Funktio viitteen valintaan
     def action_choose(self, action, ref_list):
         self.action_list(ref_list)
-        user_input = input(f"Which would you like to {action}: ")
+        user_input = input(f"Which would you like to {action}?\n> ")
         return user_input
 
 
@@ -64,6 +65,43 @@ class Query:
         return self.action_choose("remove", ref_list)
 
 
+    ## Listaus rajausten kautta
+    def action_search(self):
+        tags = ["Type", "Author", "Year" , "Publisher", "Journal", "Volume", "Pages"]
+        print(f"Available tags: [{", ".join(tags)}]\n")
+        args = {}
+        # Kysy kunnes käyttäjä antaa validin tagin.
+        while True:
+            user_input = input("Which tag to be used for searching?\n> ")
+            if user_input not in tags:
+                print("[Unknown tag]\n")
+                continue
+            args["tag"] = user_input
+            break
+
+        if user_input.capitalize() in ["Year", "Volume", "Pages"]:
+            conditions = ["<", ">", "<=", ">=", "=", "-"]
+            print("You can use conditions [<, >, <=, >=, =, between] for this seach.\n")
+            print("(Example: '>= 2017')\n")
+            while True:
+                user_input = input("Your input: ").split(' ')
+
+                if user_input[0].capitalize() == "Between":
+                    args["num1"] = self.validate_integer(args[1], "Start Year")
+                    args["num2"] = self.validate_integer(args[2], "End Year")
+
+                if args[1] not in conditions:
+                    print("[Unknown condition]\n")
+                if not args[2].isnumeric():
+                    print("[Year must be an integer]\n")
+                break
+            args["condition"] = user_input[0]
+            args["num1"] = user_input[1]
+        else:
+            args["input"] = input("What to search for?\n> ")
+
+        return args
+
     ## Funktio listaus toiminnolle.
     def action_list(self, ref_list):
         print("\n")
@@ -99,14 +137,13 @@ class Query:
     ## Tarkistaa, että vastaus on kokonaisluku.
     ## Jos ei, niin kysyy uutta kokonaislukua
     ## Palauttaa hyväksytyn kokonaisluvun
-    def validate_integer(self, user_input, ref_list):
-
+    def validate_integer(self, user_input:str, target="Input"):
         tmp = user_input
-        accepted = tmp.isnumeric(tmp)
+        accepted = tmp.isnumeric()
 
         while not accepted:
-            tmp = input("Input must be an integer. Type a new answer:\n> ")
+            print("[Not an integer]\n"
+                        f"Type a new value for {target}: \n> ")
             if user_input.isnumeric():
                accepted = True
         return int(tmp)
-
