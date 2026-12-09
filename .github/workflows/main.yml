@@ -18,6 +18,14 @@ jobs:
         run: uv sync
       - name: Run tests
         run: uv run coverage run --branch -m pytest
+      - name: Run Robot tests
+        run: uv run robot --outputdir results src/tests/
+      - name: Upload Robot reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-reports
+          path: results/
       - name: Coverage report
         run: uv run coverage xml
       - name: Coverage report to Codecov
