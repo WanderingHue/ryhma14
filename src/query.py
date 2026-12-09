@@ -67,8 +67,11 @@ class Query:
 
     ## Listaus rajausten kautta
     def action_search(self):
-        tags = ["Type", "Author", "Year" , "Publisher", "Journal", "Volume", "Pages"]
+        # Näytä lista etsintäoperaatioon sopivista tägeistä
+        tags = ["type", "author", "year" , "publisher", "journal", "volume"]
         print(f"Available tags: [{", ".join(tags)}]\n")
+
+        # Palautettavat argumentit
         args = {}
         # Kysy kunnes käyttäjä antaa validin tagin.
         while True:
@@ -79,27 +82,32 @@ class Query:
             args["tag"] = user_input
             break
 
-        if user_input.capitalize() in ["Year", "Volume", "Pages"]:
-            conditions = ["<", ">", "<=", ">=", "=", "-"]
-            print("You can use conditions [<, >, <=, >=, =, between] for this seach.\n")
+        if user_input in ["year", "volume"]:
+            conditions = ["<", ">", "<=", ">=", "=", "between"]
+
+            print(f"You can use conditions [{", ".join(conditions)}] for this seach.\n")
             print("(Example: '>= 2017')\n")
+
             while True:
                 user_input = input("Your input: ").split(' ')
+                condition = user_input[0]
+                # Tarkista eka numero
+                args["num1"] = self.validate_integer(user_input[1], "First Number")
 
-                if user_input[0].capitalize() == "Between":
-                    args["num1"] = self.validate_integer(args[1], "Start Year")
-                    args["num2"] = self.validate_integer(args[2], "End Year")
+                # Jos ehto on "between", tarkista myös toinen numero
+                if condition == "between":
+                    args["num2"] = self.validate_integer(user_input[2], "Second Number")
 
-                if args[1] not in conditions:
+                # Muuten onko ehto validi?
+                elif condition not in conditions:
                     print("[Unknown condition]\n")
-                if not args[2].isnumeric():
-                    print("[Year must be an integer]\n")
+                    continue
+                # Muuten hyväksy ehto
+                args["condition"] = condition
                 break
-            args["condition"] = user_input[0]
-            args["num1"] = user_input[1]
         else:
             args["input"] = input("What to search for?\n> ")
-
+        # Palauta dictionary, jossa ehto, num1 ja num2
         return args
 
     ## Funktio listaus toiminnolle.
@@ -110,7 +118,7 @@ class Query:
             for (key, value) in viite.items():
                 if value is None:
                     continue
-                if key is "Key":
+                if key == "key":
                     print(f"-----{value}------")
                 else:
                     print(f"{key}: {value}")
@@ -142,7 +150,7 @@ class Query:
         accepted = tmp.isnumeric()
 
         while not accepted:
-            print("[Not an integer]\n"
+            print(f"[{target}]: Not an integer\n"
                         f"Type a new value for {target}: \n> ")
             if user_input.isnumeric():
                accepted = True

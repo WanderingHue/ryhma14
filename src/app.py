@@ -71,6 +71,7 @@ def main():
         
 
         if action == "search":
+            # Muunnetaan kyselyn argumentti "condition" oikeaksi operaatioksi
             compare = {
                 "<": operator.lt,
                 ">": operator.gt,
@@ -78,30 +79,35 @@ def main():
                 ">=": operator.ge,
                 "=": operator.eq,
             }
-
+            # Haetaan viitteet ja pyydetään käyttäjän argumentit.
             viitteet = export.get_all()
             args = query.action_search()
 
             matching = []
-
-            if args["tag"] in ["Year", "Volume", "Pages"]:
+            # Pätee vain luvullisiin tägeihin.
+            if args["tag"] in ["year", "volume"]:
                 condition = args["condition"]
                 num1 = args["num1"]
-                num2 = args["num2"]
+                num2 = args.get("num2") # On None, jos ei ole olemassa.
 
                 for item in viitteet:
                     viite_arvo = int(item[args["tag"]])
 
+                    # Jos ehto on between
+                    if args["condition"] == "between" and viite_arvo in range(num1, num2):
+                        matching.append(item)
+                        continue
+
+                    # Muuten käy muu ehto.
                     if compare[condition](viite_arvo, num1):
                         matching.append(viite)
-                    if args["condition"] == "Between" and viite_arvo in range(num1, num2):
-                        matching.append(item)
+
             else:
                 for item in viitteet:
                     viite_arvo = item[args["tag"]]
                     if args["input"] == viite_arvo:
                         matching.append(item)
-
+            # Listaa sopivat viitteet.
             query.action_list(matching)
 if __name__ == "__main__":
     main()

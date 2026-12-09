@@ -168,10 +168,10 @@ class Export:
             # Avain ensin
             start = end + 1
             end = content.find(',', start)
-            viite_dict["Key"] = content[start:end]
+            viite_dict["key"] = content[start:end]
 
             #Sitten tyyppi
-            viite_dict["Type"] = type_tmp
+            viite_dict["type"] = type_tmp
 
             while True:
                 # Seuraavasta rivistä attribuutin nimi
