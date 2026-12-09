@@ -213,13 +213,17 @@ class Export:
 
     '''
     varmistaa, että bib-tiedoston lopussa on aina 2 tyhjää riviä,
-    jotta ohjelma toimii oikein
+    paitsi jos tiedostossa ei ole yhtäkään viitettä
     '''
     def add_newlines(self):
         with open(self.filepath, "r", encoding="utf-8") as file:
             content = file.read()
 
-        content = content.rstrip("\n") + "\n\n"
+        content = content.rstrip("\n") 
+
+        # tsekataan onko tiedostossa viiteitä ja lisätään tyhjät rivit jos on
+        if content:
+            content = content + "\n\n"
 
         with open(self.filepath, "w", encoding="utf-8") as file:
             file.write(content)
