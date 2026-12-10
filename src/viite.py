@@ -30,7 +30,7 @@ class Viite:
 
         setattr(self, attribute, new_value)
         return self
-    
+
     # voisi parantaa herjaamalla jos tyyppi ei ole "article", "book" tai "inproceedings"
     '''
     def print(self):
