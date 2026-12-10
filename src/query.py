@@ -147,9 +147,30 @@ class Query:
             return self.action_choose("edit", ref_list)
 
     def choose_attr(self, viite):
-        # viite.print()
-        print(viite.print())
-        return input("Which attribute to edit?\n> ")
+        # olemassa olevat attribuutit
+        attributes = {
+            "article": ["type", "key", "author", "title", "year", "journal", "volume", "pages"],
+            "inproceedings": ["type", "key", "author", "title", "year", "booktitle"],
+            "book": ["type", "key", "author", "title", "year", "publisher"]
+        }
+
+        # tulostetaan näkyviin valittu viite ja sen attribuutit
+        print("Chosen reference:")
+        for attr in attributes[viite.type]:
+            print(f"{attr}: {getattr(viite, attr)}")
+
+        # tarkistetaan että attribuutti löytyy tai annettiin "done"
+        while True:
+            attr = input("Which attribute to edit?\n> ")
+
+            if attr == "done":
+                return attr
+
+            if attr in attributes[viite.type]:
+                return attr
+
+            print("\nChosen reference doesn't have given attribute. Please try again.")
+        
 
     def new_value(self):
         return input("What's the new value?\n> ")
