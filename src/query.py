@@ -37,7 +37,14 @@ class Query:
 
         ## Ei kapitalisoida. Voidaan tehdä viitetietojen käsittelystä
         ## case-insensitive.
-        data.append(input("Reference Type: "))
+        while True:
+            reference_type = input("Reference Type: ")
+            supported_types = ["article", "inproceedings", "book"]
+            if reference_type in supported_types:
+                data.append(reference_type)
+                break
+
+            print(f"\nGiven reference type not supported. \nSupported types are: {supported_types}.")
 
         while True:
             key = input("Key: ")
@@ -53,20 +60,11 @@ class Query:
         data.append(input("Publication Year: "))
 
         if data[0] == "inproceedings":
-            '''data.append(input("Author: "))
-            data.append(input("Title: "))
-            data.append(input("Publication Year: "))'''
             data.append(input("Booktitle: "))        
         else:
             if data[0] == "book":
-                '''data.append(input("Author: "))
-                data.append(input("Title: "))
-                data.append(input("Publication Year: "))'''
                 data.append(input("Publisher: "))
             else:
-                '''data.append(input("Author: "))
-                data.append(input("Title: "))
-                data.append(input("Publication Year: "))'''
                 data.append(input("Journal: "))
                 data.append(input("Volume: "))
                 data.append(input("Pages: "))
