@@ -131,7 +131,10 @@ class Export:
             fields.get("publisher")
         )
 
-    
+
+    '''
+    muokkaa viitetiedoston sisällön, kirjoittaa tiedoston uudelleen päivitetyllä datalla
+    '''
     def edit(self, reference, old_content):
         new_content = self.object_to_string(reference)
 
@@ -142,6 +145,17 @@ class Export:
 
         with open(self.filepath, "w", encoding="utf-8") as f:
             f.write(content)
+
+
+    '''
+    tarkistaa ettei annettua avainta löydy viitetiedostosta jo valmiiksi
+    '''
+    def validate_key(self, key):
+        with open(self.filepath, "r", encoding="utf-8") as f:
+            content = f.read()
+        rkey = f"{{{key},\n"
+        return key.isalnum() and rkey not in content
+
 
     def get_all(self):
         viite_list = []

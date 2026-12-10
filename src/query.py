@@ -1,8 +1,11 @@
+from export import Export
+
 ### Luokka, joka vuorovaikuttaa käyttäjän kanssa ja kerää syötteet. Ei validoi.
 class Query:
 
     def __init__(self, actions):
         self.actions = actions
+        self.export = Export()
 
 
     def welcome(self):
@@ -35,21 +38,31 @@ class Query:
         ## Ei kapitalisoida. Voidaan tehdä viitetietojen käsittelystä
         ## case-insensitive.
         data.append(input("Reference Type: "))
+
+        while True:
+            key = input("Key: ")
+
+            if self.export.validate_key(key):
+                data.append(key)
+                break
+            else:
+                print("\nInvalid key. Already exists or contains invalid characters. Please try again.")
+
         if data[0] == "inproceedings":
-            data.append(input("Key: "))
+            #data.append(input("Key: "))
             data.append(input("Author: "))
             data.append(input("Title: "))
             data.append(input("Publication Year: "))
             data.append(input("Booktitle: "))        
         else:
             if data[0] == "book":
-                data.append(input("Key: "))
+                #data.append(input("Key: "))
                 data.append(input("Author: "))
                 data.append(input("Title: "))
                 data.append(input("Publication Year: "))
                 data.append(input("Publisher: "))
             else:
-                data.append(input("Key: "))
+                #data.append(input("Key: "))
                 data.append(input("Author: "))
                 data.append(input("Title: "))
                 data.append(input("Publication Year: "))
