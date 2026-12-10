@@ -11,21 +11,11 @@ class Viite:
         self.title = title
         self.year = year
 
-        #näitä ei nyt lisätä jos ei anneta arvoa konstruktorille
-        if booktitle is not None:
-            self.booktitle = booktitle
-
-        if journal is not None:
-            self.journal = journal
-
-        if volume is not None:
-            self.volume = volume
-
-        if pages is not None:
-            self.pages = pages
-
-        if publisher is not None:
-            self.publisher = publisher
+        self.booktitle = booktitle
+        self.journal = journal
+        self.volume = volume
+        self.pages = pages
+        self.publisher = publisher
 
     def update(self, attribute, new_value):
         #tarkistetaan että attribuutti löytyy

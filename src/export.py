@@ -110,9 +110,9 @@ class Export:
         for field, value in matches:
             value = value.strip()
 
-            #mukaan tulleet "None" -merkkijonot muokataan None-arvoiksi
-            #tätä ei varmaan tarvita valmiissa ohjelmassa mutta meillä on toistaiseksi
-            #viitetiedostossa "None" -merkkijonoja
+            # mukaan tulleet "None" -merkkijonot muokataan None-arvoiksi
+            # tätä ei varmaan tarvita valmiissa ohjelmassa mutta meillä on toistaiseksi
+            # viitetiedostossa "None" -merkkijonoja
             if value.lower() == "none":
                 value = None
 
@@ -185,7 +185,7 @@ class Export:
             end = content.find(',', start)
             viite_dict["key"] = content[start:end]
 
-            #Sitten tyyppi
+            # Sitten tyyppi
             viite_dict["type"] = type_tmp
 
             while True:
@@ -249,15 +249,3 @@ class Export:
 
 
 
-
-'''
-#testausta
-export = Export()
-merkkijono = export.findBibEntry("avain")
-print(merkkijono)
-viiteolio = export.bibStringToObject(merkkijono)
-print(viiteolio.title)
-viiteolio.update("title", "uusi title, eli onnistui muokkaus")
-print(viiteolio.title)
-export.writeBib(viiteolio)
-'''

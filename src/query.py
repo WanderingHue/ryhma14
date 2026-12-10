@@ -155,7 +155,7 @@ class Query:
         }
 
         # tulostetaan näkyviin valittu viite ja sen attribuutit
-        print("Chosen reference:")
+        print("---- Chosen reference: ----")
         for attr in attributes[viite.type]:
             print(f"{attr}: {getattr(viite, attr)}")
 
