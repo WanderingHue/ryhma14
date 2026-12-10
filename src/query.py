@@ -48,24 +48,25 @@ class Query:
             else:
                 print("\nInvalid key. Already exists or contains invalid characters. Please try again.")
 
+        data.append(input("Author: "))
+        data.append(input("Title: "))
+        data.append(input("Publication Year: "))
+
         if data[0] == "inproceedings":
-            #data.append(input("Key: "))
-            data.append(input("Author: "))
+            '''data.append(input("Author: "))
             data.append(input("Title: "))
-            data.append(input("Publication Year: "))
+            data.append(input("Publication Year: "))'''
             data.append(input("Booktitle: "))        
         else:
             if data[0] == "book":
-                #data.append(input("Key: "))
-                data.append(input("Author: "))
+                '''data.append(input("Author: "))
                 data.append(input("Title: "))
-                data.append(input("Publication Year: "))
+                data.append(input("Publication Year: "))'''
                 data.append(input("Publisher: "))
             else:
-                #data.append(input("Key: "))
-                data.append(input("Author: "))
+                '''data.append(input("Author: "))
                 data.append(input("Title: "))
-                data.append(input("Publication Year: "))
+                data.append(input("Publication Year: "))'''
                 data.append(input("Journal: "))
                 data.append(input("Volume: "))
                 data.append(input("Pages: "))

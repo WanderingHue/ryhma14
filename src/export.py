@@ -149,6 +149,7 @@ class Export:
 
     '''
     tarkistaa ettei annettua avainta löydy viitetiedostosta jo valmiiksi
+    palauttaa true jos avain ok
     '''
     def validate_key(self, key):
         with open(self.filepath, "r", encoding="utf-8") as f:
