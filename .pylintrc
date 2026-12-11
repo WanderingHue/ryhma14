@@ -3,6 +3,10 @@
 ignore=tests
 disable=line-too-long
 
+[BASIC]
+
+module-naming-style=any
+
 [MESSAGE CONTROL]
 
 disable=raw-checker-failed,
@@ -21,7 +25,16 @@ disable=raw-checker-failed,
 
 [REFACTORING]
 
+disable=no-else-break
+
 [DESIGN]
+
+max-locals=25
+max-branches=25
+max-statements=75
+max-args=10
+max-attributes=10
+disable=too-many-positional-arguments
 
 [STRING]
 

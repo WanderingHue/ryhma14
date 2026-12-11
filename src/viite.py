@@ -1,4 +1,5 @@
 class Viite:
+    '''viiteluokka'''
 
     # tyyppien omat parametrit oletusarvoilla none
     # inproceedings: booktitle
@@ -24,6 +25,7 @@ class Viite:
             self.publisher = publisher
 
     def update(self, attribute, new_value):
+        '''attribuutin päivitys'''
         # tarkistetaan että attribuutti löytyy
         if not hasattr(self, attribute):
             raise AttributeError(f"No value found for '{attribute}'")
@@ -48,11 +50,11 @@ class Viite:
         jos pitää printata terminaaliin viite, käytetään print(viite.print()). 
         tämä print() palauttaa vain merkkijonon eikä tulosta
         muutin näin testin takia, voidaan palauttaa vanhaan jos jostain syystä halutaan
+        eikä tätä kai edes tarvita mihinkään enää
         '''
         if self.type == "article":
             return f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.journal}, {self.volume}, {self.pages}"
-        else:
-            if self.type == "book":
-                return f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.publisher}"
-            else:  # jos tyyppi on "inproceedings".
-                return f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.booktitle}"
+        if self.type == "book":
+            return f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.publisher}"
+        # jos tyyppi on "inproceedings".
+        return f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.booktitle}"

@@ -4,6 +4,7 @@ import viite
 
 
 class Export:
+    '''Bib-tiedostossa toimiminen'''
 
     def __init__(self):
         self.filepath = self.getFilePath()
