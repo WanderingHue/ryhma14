@@ -3,6 +3,7 @@
 Ohjelma viitteiden hallintaan
 
 [Backlogit](https://docs.google.com/spreadsheets/d/1U37ivyz8P0ueKd8qt5LT_HxdaDD0JnOFDHfKsftNthg/edit?usp=sharing)
+
 [Miniprojektin Raportti](https://jyu-my.sharepoint.com/:w:/g/personal/thjhytti_jyu_fi/IQBiReGayZ1TSpOACSjSW5lsAUqdfvUKYvyD4Hn9z5YoI7c?e=mPgnal)
 
 ## Definition of done
