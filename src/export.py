@@ -35,7 +35,7 @@ class Export:
         if hasattr(reference, "publisher"):
             content += f"    publisher = {{{reference.publisher}}},\n"
 
-        content = content.rstrip(",\n") + "\n}\n\n"
+        content = content.rstrip(",\n") + "\n}\n"
         return content
 
     def write_bib(self, reference):

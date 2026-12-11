@@ -7,15 +7,13 @@ from export import Export
 def main():
     """pääohjelma"""
     actions = ["add", "remove", "edit", "list", "search", "exit"]
-    viite = None
 
-    # Kyselyolio
+    # Tarvittavat oliot
+    export = Export()
     query = Query(actions)
     query.welcome()
 
-    # Export olio
-    export = Export()
-
+    # Sovellussilmukka
     while True:
         action = query.ask_action(actions)
         if action == "exit":
@@ -48,13 +46,12 @@ def main():
             export.add_newlines()
 
         if action == "edit":
-            # '''
             ref_list = export.get_all()
             query.edit_notice()
+
             stop = False
             while True:
                 if stop is True:
-                    stop = False
                     break
 
                 to_edit = query.action_edit(ref_list)
@@ -63,6 +60,11 @@ def main():
                     break
 
                 vanha_viite = export.find_bib_entry(to_edit)
+
+                if vanha_viite is None:
+                    print("[Invalid Reference]")
+                    continue
+
                 viite = export.bib_string_to_object(vanha_viite)
                 while True:
                     attr = query.choose_attr(viite)
@@ -70,14 +72,9 @@ def main():
                     if attr[0] == "done":
                         stop = True
                         break
-
                     viite.update(attr[0], attr[1].strip())
-
             export.edit(viite, vanha_viite)
 
-            # export.writeBib(viite)
-            # export.remove(vanha_viite)
-            # '''
         if action == "list":
             query.action_list(export.get_all())
 
@@ -101,12 +98,12 @@ def main():
                 num1 = args["num1"]
                 num2 = args.get("num2")  # On None, jos ei ole olemassa.
 
-                for item in viitteet:
-                    viite_arvo = int(item[args["tag"]])
+                for viite in viitteet:
+                    viite_arvo = int(viite[args["tag"]])
 
                     # Jos ehto on between
                     if args["condition"] == "between" and viite_arvo in range(num1, num2):
-                        matching.append(item)
+                        matching.append(viite)
                         continue
 
                     # Muuten käy muu ehto.
@@ -114,10 +111,10 @@ def main():
                         matching.append(viite)
 
             else:
-                for item in viitteet:
-                    viite_arvo = item[args["tag"]]
+                for viite in viitteet:
+                    viite_arvo = viite[args["tag"]]
                     if args["input"] == viite_arvo:
-                        matching.append(item)
+                        matching.append(viite)
             # Listaa sopivat viitteet.
             query.action_list(matching)
 

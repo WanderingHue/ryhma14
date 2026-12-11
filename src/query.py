@@ -169,7 +169,7 @@ class Query:
                 return attr
 
             if attr[0] not in attributes[viite.type]:
-                print("[Unknown attribute]\n]")
+                print("[Unknown attribute]\n")
                 continue
 
             return attr
