@@ -1,7 +1,8 @@
+import operator
 from query import Query
 from viite import Viite
 from export import Export
-import operator
+
 
 def main():
     actions = ["add", "remove", "edit", "list", "search", "exit"]
@@ -21,17 +22,20 @@ def main():
 
         if action == "add":
             data = query.action_add()
-            #viite = Viite(data[0], data[1], data[2], data[3], data[4], data[5], data[6], data[7], data[8], data[9])
-            
+            # viite = Viite(data[0], data[1], data[2], data[3], data[4], data[5], data[6], data[7], data[8], data[9])
+
             if data[0] == "inproceedings":
-                viite = Viite(data[0], data[1], data[2], data[3], data[4], booktitle=data[5])
+                viite = Viite(data[0], data[1], data[2],
+                              data[3], data[4], booktitle=data[5])
             else:
                 if data[0] == "book":
-                    viite = Viite(data[0], data[1], data[2], data[3], data[4], publisher=data[5])
+                    viite = Viite(data[0], data[1], data[2],
+                                  data[3], data[4], publisher=data[5])
                 else:
-                    viite = Viite(data[0], data[1], data[2], data[3], data[4], journal=data[5], volume=data[6], pages=data[7])
-            
-            #examples.append(viite)
+                    viite = Viite(data[0], data[1], data[2], data[3], data[4],
+                                  journal=data[5], volume=data[6], pages=data[7])
+
+            # examples.append(viite)
             export.writeBib(viite)
             export.add_newlines()
 
@@ -41,9 +45,9 @@ def main():
             viite = export.findBibEntry(to_remove)
             export.remove(viite)
             export.add_newlines()
-            
+
         if action == "edit":
-            #'''
+            # '''
             ref_list = export.get_all()
             query.edit_notice()
             while True:
@@ -63,12 +67,11 @@ def main():
 
             export.edit(viite, vanha_viite)
 
-            #export.writeBib(viite)
-            #export.remove(vanha_viite)
-            #'''
+            # export.writeBib(viite)
+            # export.remove(vanha_viite)
+            # '''
         if action == "list":
             query.action_list(export.get_all())
-        
 
         if action == "search":
             # Muunnetaan kyselyn argumentti "condition" oikeaksi operaatioksi
@@ -88,7 +91,7 @@ def main():
             if args["tag"] in ["year", "volume"]:
                 condition = args["condition"]
                 num1 = args["num1"]
-                num2 = args.get("num2") # On None, jos ei ole olemassa.
+                num2 = args.get("num2")  # On None, jos ei ole olemassa.
 
                 for item in viitteet:
                     viite_arvo = int(item[args["tag"]])
@@ -109,5 +112,7 @@ def main():
                         matching.append(item)
             # Listaa sopivat viitteet.
             query.action_list(matching)
+
+
 if __name__ == "__main__":
     main()

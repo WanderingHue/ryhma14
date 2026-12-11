@@ -1,20 +1,19 @@
 from export import Export
 
-### Luokka, joka vuorovaikuttaa käyttäjän kanssa ja kerää syötteet. Ei validoi.
+
 class Query:
+    '''Luokka, joka vuorovaikuttaa käyttäjän kanssa ja kerää syötteet. Ei validoi.'''
 
     def __init__(self, actions):
         self.actions = actions
         self.export = Export()
 
-
     def welcome(self):
         print("Welcome user, \n")
 
-
     def ask_action(self, actions):
         print(f"Available actions: [{', '.join(actions)}]\n")
-        query = f"What would you like to do?\n> "
+        query = "What would you like to do?\n> "
         action = input(query)
 
         if action not in self.actions:
@@ -22,21 +21,19 @@ class Query:
             return False
         return action
 
-
-    ## Funktio viitteen valintaan
     def action_choose(self, action, ref_list):
+        '''Funktio viitteen valintaan'''
         self.action_list(ref_list)
         user_input = input(f"Which would you like to {action}?\n> ")
         return user_input
 
-
-    ## Funktio lisäämistoiminnolle
     def action_add(self):
+        '''Funktio lisäämistoiminnolle'''
         data = []
         print("\nInput required information of the reference...")
 
-        ## Ei kapitalisoida. Voidaan tehdä viitetietojen käsittelystä
-        ## case-insensitive.
+        # Ei kapitalisoida. Voidaan tehdä viitetietojen käsittelystä
+        # case-insensitive.
         while True:
             reference_type = input("Reference Type: ")
             supported_types = ["article", "inproceedings", "book"]
@@ -44,7 +41,8 @@ class Query:
                 data.append(reference_type)
                 break
 
-            print(f"\nGiven reference type not supported. \nSupported types are: {supported_types}.")
+            print(
+                f"\nGiven reference type not supported. \nSupported types are: {supported_types}.")
 
         while True:
             key = input("Key: ")
@@ -53,14 +51,15 @@ class Query:
                 data.append(key)
                 break
             else:
-                print("\nInvalid key. Already exists or contains invalid characters. Please try again.")
+                print(
+                    "\nInvalid key. Already exists or contains invalid characters. Please try again.")
 
         data.append(input("Author: "))
         data.append(input("Title: "))
         data.append(input("Publication Year: "))
 
         if data[0] == "inproceedings":
-            data.append(input("Booktitle: "))        
+            data.append(input("Booktitle: "))
         else:
             if data[0] == "book":
                 data.append(input("Publisher: "))
@@ -71,16 +70,14 @@ class Query:
 
         return data
 
-
-    ## Funktio poistamis toiminnolle
     def action_remove(self, ref_list):
+        '''Funktio poistamis toiminnolle'''
         return self.action_choose("remove", ref_list)
 
-
-    ## Listaus rajausten kautta
     def action_search(self):
+        '''Listaus rajausten kautta'''
         # Näytä lista etsintäoperaatioon sopivista tägeistä
-        tags = ["type", "author", "year" , "publisher", "journal", "volume"]
+        tags = ["type", "author", "year", "publisher", "journal", "volume"]
         print(f"Available tags: [{", ".join(tags)}]\n")
 
         # Palautettavat argumentit
@@ -97,18 +94,21 @@ class Query:
         if user_input in ["year", "volume"]:
             conditions = ["<", ">", "<=", ">=", "=", "between"]
 
-            print(f"You can use conditions [{", ".join(conditions)}] for this seach.\n")
+            print(
+                f"You can use conditions [{", ".join(conditions)}] for this seach.\n")
             print("(Example: '>= 2017')\n")
 
             while True:
                 user_input = input("Your input: ").split(' ')
                 condition = user_input[0]
                 # Tarkista eka numero
-                args["num1"] = self.validate_integer(user_input[1], "First Number")
+                args["num1"] = self.validate_integer(
+                    user_input[1], "First Number")
 
                 # Jos ehto on "between", tarkista myös toinen numero
                 if condition == "between":
-                    args["num2"] = self.validate_integer(user_input[2], "Second Number")
+                    args["num2"] = self.validate_integer(
+                        user_input[2], "Second Number")
 
                 # Muuten onko ehto validi?
                 elif condition not in conditions:
@@ -122,8 +122,8 @@ class Query:
         # Palauta dictionary, jossa ehto, num1 ja num2
         return args
 
-    ## Funktio listaus toiminnolle.
     def action_list(self, ref_list):
+        '''Funktio listaus toiminnolle.'''
         print("\n")
         # Tulostetaan kukin viite kerrallaan
         for viite in ref_list:
@@ -137,14 +137,13 @@ class Query:
 
             print("\n")
 
-
-    def edit_notice (self):
+    def edit_notice(self):
         print("During editing type 'cancel', to change nothing\n" +
               "Or, type 'done' anytime to finish editing.\n")
 
-    ## Funktio editoinnille.
     def action_edit(self, ref_list):
-            return self.action_choose("edit", ref_list)
+        '''Funktio editoinnille.'''
+        return self.action_choose("edit", ref_list)
 
     def choose_attr(self, viite):
         # olemassa olevat attribuutit
@@ -170,21 +169,22 @@ class Query:
                 return attr
 
             print("\nChosen reference doesn't have given attribute. Please try again.")
-        
 
     def new_value(self):
         return input("What's the new value?\n> ")
 
-    ## Tarkistaa, että vastaus on kokonaisluku.
-    ## Jos ei, niin kysyy uutta kokonaislukua
-    ## Palauttaa hyväksytyn kokonaisluvun
-    def validate_integer(self, user_input:str, target="Input"):
+    def validate_integer(self, user_input: str, target="Input"):
+        '''
+        Tarkistaa, että vastaus on kokonaisluku.
+        Jos ei, niin kysyy uutta kokonaislukua
+        Palauttaa hyväksytyn kokonaisluvun
+        '''
         tmp = user_input
         accepted = tmp.isnumeric()
 
         while not accepted:
             print(f"[{target}]: Not an integer\n"
-                        f"Type a new value for {target}: \n> ")
+                  f"Type a new value for {target}: \n> ")
             if user_input.isnumeric():
-               accepted = True
+                accepted = True
         return int(tmp)

@@ -1,9 +1,11 @@
 import unittest
 from viite import Viite
 
+
 class TestViite(unittest.TestCase):
     def setUp(self):
-        self.viite = Viite(type=None, key=None, author=None, title=None, year=None)
+        self.viite = Viite(type=None, key=None, author=None,
+                           title=None, year=None)
 
     def test_update(self):
         self.viite.type = "book"
@@ -42,8 +44,8 @@ class TestViite(unittest.TestCase):
         self.assertFalse(hasattr(self.viite, "publisher"))
 
         # print
-        self.assertEqual(self.viite.print(), "inproceedings, avain, kissa ja kissa2, title, 2233, otsikko")
-        
+        self.assertEqual(self.viite.print(
+        ), "inproceedings, avain, kissa ja kissa2, title, 2233, otsikko")
 
     def test_book(self):
         self.viite.type = "book"
@@ -66,7 +68,8 @@ class TestViite(unittest.TestCase):
         self.assertFalse(hasattr(self.viite, "pages"))
 
         # print
-        self.assertEqual(self.viite.print(), "book, avain21, kissa, otsikko, 2445, kustantaja")
+        self.assertEqual(self.viite.print(),
+                         "book, avain21, kissa, otsikko, 2445, kustantaja")
 
     def test_article(self):
         self.viite.type = "article"
@@ -87,8 +90,9 @@ class TestViite(unittest.TestCase):
         self.assertEqual(self.viite.volume, 32)
         self.assertEqual(self.viite.pages, "2-6")
 
-        self.assertFalse(hasattr(self.viite, "booktitle"))        
-        self.assertFalse(hasattr(self.viite, "publisher"))                
+        self.assertFalse(hasattr(self.viite, "booktitle"))
+        self.assertFalse(hasattr(self.viite, "publisher"))
 
         # print
-        self.assertEqual(self.viite.print(), "article, avain, kisu, otsikko, 24545, lehti, 32, 2-6")
+        self.assertEqual(self.viite.print(),
+                         "article, avain, kisu, otsikko, 24545, lehti, 32, 2-6")

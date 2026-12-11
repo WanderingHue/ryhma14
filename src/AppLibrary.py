@@ -14,7 +14,7 @@ class AppLibrary:
 
     def run_app_with_input(self, *lines):
         with patch.object(Export, "getFilePath", return_value=self.bib), \
-             patch("builtins.input", side_effect=list(lines)):
+                patch("builtins.input", side_effect=list(lines)):
             app.main()
 
     def bib_file_should_contain(self, text):

@@ -1,6 +1,7 @@
 [MAIN]
 
 ignore=tests
+disable=line-too-long
 
 [MESSAGE CONTROL]
 
@@ -13,8 +14,8 @@ disable=raw-checker-failed,
         deprecated-pragma,
         use-symbolic-message-instead,
         missing-module-docstring,
-        missing-function-docstring,
-        missing-class-docstring
+        #missing-function-docstring,
+        #missing-class-docstring
 
 [FORMAT]
 
@@ -25,3 +26,8 @@ disable=raw-checker-failed,
 [STRING]
 
 disable=pointless-string-statement
+
+[VARIABLES]
+
+disable=redefined-builtin,
+        redefined-outer-name

@@ -8,6 +8,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "autopep8>=2.3.2",
     "coverage>=7.17.4",
     "pylint>=4.1.5",
     "pytest>=9.2.0",
