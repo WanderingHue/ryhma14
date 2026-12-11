@@ -4,15 +4,15 @@ import viite
 
 
 class Export:
-    '''Bib-tiedostossa toimiminen'''
+    """Bib-tiedostossa toimiminen"""
 
     def __init__(self):
         self.filepath = self.get_file_path()
 
     def object_to_string(self, reference):
-        '''
+        """
         muuttaa viiteolion merkkijonoksi
-        '''
+        """
         content = f"""@{reference.type}{{{reference.key},
     author = {{{reference.author}}},
     title = {{{reference.title}}},
@@ -39,27 +39,27 @@ class Export:
         return content
 
     def write_bib(self, reference):
-        '''
+        """
         kirjoittaa viitteen tiedot viitetiedostoon annetun viiteolion perusteella
-        '''
+        """
         content = self.object_to_string(reference)
 
         with open(self.filepath, "a", encoding="utf-8") as file:
             file.write(content)
 
     def get_file_path(self):
-        '''
-        haetaan viitetiedoston sijainti, varmistetaan oikea sijainti, 
+        """
+        haetaan viitetiedoston sijainti, varmistetaan oikea sijainti,
         vaikka ajettaisiin mistä tahansa sijainnista
-        '''
+        """
         root = Path(__file__).resolve().parent.parent
         return root / "viitetiedosto.bib"
 
     def find_bib_entry(self, key):
-        '''
+        """
         hakee viitetiedostosta yhden viitepalikan viiteavaimen perusteella,
         palauttaa haetun viitepalikan merkkijonona
-        '''
+        """
         with open(self.filepath, "r", encoding="utf-8") as f:
             content = f.read()
 
@@ -88,9 +88,9 @@ class Export:
         return None
 
     def bib_string_to_object(self, bib_string):
-        '''
+        """
         muutetaan viitetiedostosta haettu merkkijono takaisin viiteolioksi, palautetaan olio
-        '''
+        """
         header = re.search(r'@(\w+)\s*\{\s*([^,]+),', bib_string)
 
         if not header:
@@ -128,9 +128,9 @@ class Export:
         )
 
     def edit(self, reference, old_content):
-        '''
+        """
         muokkaa viitetiedoston sisällön, kirjoittaa tiedoston uudelleen päivitetyllä datalla
-        '''
+        """
         new_content = self.object_to_string(reference)
 
         with open(self.filepath, "r", encoding="utf-8") as f:
@@ -142,10 +142,10 @@ class Export:
             f.write(content)
 
     def validate_key(self, key):
-        '''
+        """
         tarkistaa ettei annettua avainta löydy viitetiedostosta jo valmiiksi
         palauttaa true jos avain ok
-        '''
+        """
         with open(self.filepath, "r", encoding="utf-8") as f:
             content = f.read()
         rkey = f"{{{key},\n"
@@ -205,12 +205,12 @@ class Export:
         return viite_list
 
     def remove(self, viite):
-        '''
+        """
         viite on tässä merkkijono, ei viiteolio.
         korvaa bib-tiedostosta viitettä vastaavan merkkijonon tyhjällä.
         poistaa tiedostosta kaikki viitettä vastaavat merkkijonot,
         eli normi tilanteessa vain yhden
-        '''
+        """
         with open(self.filepath, "r", encoding="utf-8") as file:
             content = file.read()
 
@@ -220,10 +220,10 @@ class Export:
             file.write(content)
 
     def add_newlines(self):
-        '''
+        """
         varmistaa, että bib-tiedoston lopussa on aina 2 tyhjää riviä,
         paitsi jos tiedostossa ei ole yhtäkään viitettä
-        '''
+        """
         with open(self.filepath, "r", encoding="utf-8") as file:
             content = file.read()
 

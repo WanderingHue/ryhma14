@@ -143,7 +143,7 @@ class Query:
         print("Type 'done' anytime to finish editing.\n")
 
     def action_edit(self, ref_list):
-        '''Funktio editoinnille.'''
+        """Funktio editoinnille."""
         return self.action_choose("edit", ref_list)
 
     def choose_attr(self, viite):

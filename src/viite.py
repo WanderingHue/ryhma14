@@ -1,5 +1,5 @@
 class Viite:
-    '''viiteluokka'''
+    """viiteluokka"""
 
     # tyyppien omat parametrit oletusarvoilla none
     # inproceedings: booktitle
@@ -25,7 +25,7 @@ class Viite:
             self.publisher = publisher
 
     def update(self, attribute, new_value):
-        '''attribuutin päivitys'''
+        """attribuutin päivitys"""
         # tarkistetaan että attribuutti löytyy
         if not hasattr(self, attribute):
             raise AttributeError(f"No value found for '{attribute}'")
@@ -33,25 +33,13 @@ class Viite:
         setattr(self, attribute, new_value)
         return self
 
-    # voisi parantaa herjaamalla jos tyyppi ei ole "article", "book" tai "inproceedings"
-    '''
     def print(self):
-        if self.type == "article":
-            print(f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.journal}, {self.volume}, {self.pages}")
-        else: 
-            if self.type == "book":
-                print(f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.publisher}")            
-            else: # jos tyyppi on "inproceedings".
-                print(f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.booktitle}")
-    '''
-
-    def print(self):
-        '''
-        jos pitää printata terminaaliin viite, käytetään print(viite.print()). 
+        """
+        jos pitää printata terminaaliin viite, käytetään print(viite.print()).
         tämä print() palauttaa vain merkkijonon eikä tulosta
         muutin näin testin takia, voidaan palauttaa vanhaan jos jostain syystä halutaan
         eikä tätä kai edes tarvita mihinkään enää
-        '''
+        """
         if self.type == "article":
             return f"{self.type}, {self.key}, {self.author}, {self.title}, {self.year}, {self.journal}, {self.volume}, {self.pages}"
         if self.type == "book":

@@ -5,7 +5,7 @@ from export import Export
 
 
 def main():
-    '''pääohjelma'''
+    """pääohjelma"""
     actions = ["add", "remove", "edit", "list", "search", "exit"]
     viite = None
 
