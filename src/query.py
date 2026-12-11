@@ -12,7 +12,7 @@ class Query:
         print("Welcome user, \n")
 
     def ask_action(self, actions):
-        print(f"Available actions: [{', '.join(actions)}]\n")
+        print(f"Available actions: \n[{', '.join(actions)}]\n")
         query = "What would you like to do?\n> "
         action = input(query)
 
@@ -94,8 +94,7 @@ class Query:
         if user_input in ["year", "volume"]:
             conditions = ["<", ">", "<=", ">=", "=", "between"]
 
-            print(
-                f"You can use conditions [{", ".join(conditions)}] for this seach.\n")
+            print(f"You can use conditions [{", ".join(conditions)}] for this seach.\n")
             print("(Example: '>= 2017')\n")
 
             while True:
