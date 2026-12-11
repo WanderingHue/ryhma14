@@ -2,16 +2,18 @@ from export import Export
 
 
 class Query:
-    '''Luokka, joka vuorovaikuttaa käyttäjän kanssa ja kerää syötteet. Ei validoi.'''
+    """Luokka, joka vuorovaikuttaa käyttäjän kanssa ja kerää syötteet. Ei validoi."""
 
     def __init__(self, actions):
         self.actions = actions
         self.export = Export()
 
     def welcome(self):
+        """Tervehtii käyttäjää"""
         print("Welcome user, \n")
 
     def ask_action(self, actions):
+        """Kysyy käyttäjältä toimintaa"""
         print(f"Available actions: \n[{', '.join(actions)}]\n")
         query = "What would you like to do?\n> "
         action = input(query)
@@ -22,13 +24,13 @@ class Query:
         return action
 
     def action_choose(self, action, ref_list):
-        '''Funktio viitteen valintaan'''
+        """Funktio viitteen valintaan"""
         self.action_list(ref_list)
         user_input = input(f"Which would you like to {action}?\n> ")
         return user_input
 
     def action_add(self):
-        '''Funktio lisäämistoiminnolle'''
+        """Funktio lisäämistoiminnolle"""
         data = []
         print("\nInput required information of the reference...")
 
@@ -71,11 +73,11 @@ class Query:
         return data
 
     def action_remove(self, ref_list):
-        '''Funktio poistamis toiminnolle'''
+        """Funktio poistamis toiminnolle"""
         return self.action_choose("remove", ref_list)
 
     def action_search(self):
-        '''Listaus rajausten kautta'''
+        """Listaus rajausten kautta"""
         # Näytä lista etsintäoperaatioon sopivista tägeistä
         tags = ["type", "author", "year", "publisher", "journal", "volume"]
         print(f"Available tags: [{", ".join(tags)}]\n")
@@ -122,7 +124,7 @@ class Query:
         return args
 
     def action_list(self, ref_list):
-        '''Funktio listaus toiminnolle.'''
+        """Funktio listaus toiminnolle."""
         print("\n")
         # Tulostetaan kukin viite kerrallaan
         for viite in ref_list:
@@ -137,6 +139,7 @@ class Query:
             print("\n")
 
     def edit_notice(self):
+        """Ilmoittaa, miten lopettaa editointi"""
         print("Type 'done' anytime to finish editing.\n")
 
     def action_edit(self, ref_list):
@@ -144,6 +147,7 @@ class Query:
         return self.action_choose("edit", ref_list)
 
     def choose_attr(self, viite):
+        """Attribuutin editointi"""
         # olemassa olevat attribuutit
         attributes = {
             "article": ["type", "key", "author", "title", "year", "journal", "volume", "pages"],
@@ -171,11 +175,11 @@ class Query:
             return attr
 
     def validate_integer(self, user_input: str, target="Input"):
-        '''
+        """
         Tarkistaa, että vastaus on kokonaisluku.
         Jos ei, niin kysyy uutta kokonaislukua
         Palauttaa hyväksytyn kokonaisluvun
-        '''
+        """
         tmp = user_input
         accepted = tmp.isnumeric()
 

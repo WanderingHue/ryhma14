@@ -53,7 +53,7 @@ def main():
             query.edit_notice()
             stop = False
             while True:
-                if stop == True:
+                if stop is True:
                     stop = False
                     break
 
