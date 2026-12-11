@@ -37,13 +37,13 @@ def main():
                                   journal=data[5], volume=data[6], pages=data[7])
 
             # examples.append(viite)
-            export.writeBib(viite)
+            export.write_bib(viite)
             export.add_newlines()
 
         if action == "remove":
             ref_list = export.get_all()
             to_remove = query.action_remove(ref_list)
-            viite = export.findBibEntry(to_remove)
+            viite = export.find_bib_entry(to_remove)
             export.remove(viite)
             export.add_newlines()
 
@@ -62,8 +62,8 @@ def main():
                 if to_edit == "done":
                     break
 
-                vanha_viite = export.findBibEntry(to_edit)
-                viite = export.bibStringToObject(vanha_viite)
+                vanha_viite = export.find_bib_entry(to_edit)
+                viite = export.bib_string_to_object(vanha_viite)
                 while True:
                     attr = query.choose_attr(viite)
 

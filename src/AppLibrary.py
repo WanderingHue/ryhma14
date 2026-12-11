@@ -13,7 +13,7 @@ class AppLibrary:
         self.bib.write_text("", encoding="utf-8")
 
     def run_app_with_input(self, *lines):
-        with patch.object(Export, "getFilePath", return_value=self.bib), \
+        with patch.object(Export, "get_file_path", return_value=self.bib), \
                 patch("builtins.input", side_effect=list(lines)):
             app.main()
 

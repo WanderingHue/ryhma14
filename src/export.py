@@ -7,7 +7,7 @@ class Export:
     '''Bib-tiedostossa toimiminen'''
 
     def __init__(self):
-        self.filepath = self.getFilePath()
+        self.filepath = self.get_file_path()
 
     def object_to_string(self, reference):
         '''
@@ -38,7 +38,7 @@ class Export:
         content = content.rstrip(",\n") + "\n}\n\n"
         return content
 
-    def writeBib(self, reference):
+    def write_bib(self, reference):
         '''
         kirjoittaa viitteen tiedot viitetiedostoon annetun viiteolion perusteella
         '''
@@ -47,7 +47,7 @@ class Export:
         with open(self.filepath, "a", encoding="utf-8") as file:
             file.write(content)
 
-    def getFilePath(self):
+    def get_file_path(self):
         '''
         haetaan viitetiedoston sijainti, varmistetaan oikea sijainti, 
         vaikka ajettaisiin mistä tahansa sijainnista
@@ -55,7 +55,7 @@ class Export:
         root = Path(__file__).resolve().parent.parent
         return root / "viitetiedosto.bib"
 
-    def findBibEntry(self, key):
+    def find_bib_entry(self, key):
         '''
         hakee viitetiedostosta yhden viitepalikan viiteavaimen perusteella,
         palauttaa haetun viitepalikan merkkijonona
@@ -87,7 +87,7 @@ class Export:
 
         return None
 
-    def bibStringToObject(self, bib_string):
+    def bib_string_to_object(self, bib_string):
         '''
         muutetaan viitetiedostosta haettu merkkijono takaisin viiteolioksi, palautetaan olio
         '''
@@ -152,6 +152,7 @@ class Export:
         return key.isalnum() and rkey not in content
 
     def get_all(self):
+        """Palauttaa kaikki viitteet dictionareina listassa."""
         viite_list = []
         viite_dict = {}
 
