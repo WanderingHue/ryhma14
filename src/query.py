@@ -138,8 +138,7 @@ class Query:
             print("\n")
 
     def edit_notice(self):
-        print("During editing type 'cancel', to change nothing\n" +
-              "Or, type 'done' anytime to finish editing.\n")
+        print("Type 'done' anytime to finish editing.\n")
 
     def action_edit(self, ref_list):
         '''Funktio editoinnille.'''
@@ -154,24 +153,23 @@ class Query:
         }
 
         # tulostetaan näkyviin valittu viite ja sen attribuutit
-        print("---- Chosen reference: ----")
+        print("\n---- Chosen reference: ----")
         for attr in attributes[viite.type]:
             print(f"{attr}: {getattr(viite, attr)}")
 
         # tarkistetaan että attribuutti löytyy tai annettiin "done"
+        print("\nEdit attribute with 'Attribute:Value'\n")
         while True:
-            attr = input("Which attribute to edit?\n> ")
-
-            if attr == "done":
+            attr = input("Your input?\n> ").lower().split(':')
+            if  attr[0] == "done":
+                print("")
                 return attr
 
-            if attr in attributes[viite.type]:
-                return attr
+            if attr[0] not in attributes[viite.type]:
+                print("[Unknown attribute]\n]")
+                continue
 
-            print("\nChosen reference doesn't have given attribute. Please try again.")
-
-    def new_value(self):
-        return input("What's the new value?\n> ")
+            return attr
 
     def validate_integer(self, user_input: str, target="Input"):
         '''

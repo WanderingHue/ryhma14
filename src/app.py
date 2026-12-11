@@ -51,20 +51,27 @@ def main():
             # '''
             ref_list = export.get_all()
             query.edit_notice()
+            stop = False
             while True:
+                if stop == True:
+                    stop = False
+                    break
+
                 to_edit = query.action_edit(ref_list)
+
                 if to_edit == "done":
                     break
+
                 vanha_viite = export.findBibEntry(to_edit)
-                viite = export.bibStringToObject(export.findBibEntry(to_edit))
+                viite = export.bibStringToObject(vanha_viite)
                 while True:
                     attr = query.choose_attr(viite)
-                    if attr == "done":
+
+                    if attr[0] == "done":
+                        stop = True
                         break
-                    new_value = query.new_value()
-                    if attr == "cancel":
-                        break
-                    viite.update(attr, new_value)
+
+                    viite.update(attr[0], attr[1].strip())
 
             export.edit(viite, vanha_viite)
 
