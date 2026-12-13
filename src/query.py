@@ -161,18 +161,25 @@ class Query:
             print(f"{attr}: {getattr(viite, attr)}")
 
         # tarkistetaan että attribuutti löytyy tai annettiin "done"
-        print("\nEdit attribute with 'Attribute:Value'\n")
+        print("\nEdit attribute with 'Attribute:Value'\nEnter 'done' to exit\n")
         while True:
-            attr = input("Your input?\n> ").lower().split(':')
-            if  attr[0] == "done":
-                print("")
-                return attr
+            user_input = input("Your input?\n> ").lower()
 
-            if attr[0] not in attributes[viite.type]:
+            if user_input == "done":
+                print("")
+                return ["done"]
+
+            if ":" not in user_input or not user_input.split(":", 1)[1]:
+                print("[Invalid format. Use Attribute:Value]\n")
+                continue
+
+            attr, value = user_input.split(":", 1)
+
+            if attr not in attributes[viite.type]:
                 print("[Unknown attribute]\n")
                 continue
 
-            return attr
+            return [attr, value]
 
     def validate_integer(self, user_input: str, target="Input"):
         """
