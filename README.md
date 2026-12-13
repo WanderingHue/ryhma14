@@ -26,6 +26,6 @@ Kun ohjelma käynnistyy tulee ruudulle tervetuloviesti ja ohjelma kysyy minkä t
  - "remove" poistaa viitteen (poistaa viitteen annetun avaimen perusteella)
  - "edit" muokkaa viitettä (avaimen perusteella valitaan viite ja sen jokaista attribuuttia voi muokata)
  - "list" listaa viitteet (listaa kaikki olemassaolevat liitteet)
- - "search" vie viitteet tiedostoon (viitteitä voi hakea eri attribuuttien perusteella) 
+ - "search" hakee viitteitä listasta (viitteitä voi hakea eri attribuuttien perusteella) 
  - "exit" poistuu ohjelmasta
 
