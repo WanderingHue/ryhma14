@@ -22,10 +22,10 @@ Ohjelma viitteiden hallintaan
 
 Kun ohjelma käynnistyy tulee ruudulle tervetuloviesti ja ohjelma kysyy minkä toiminnon haluat suorittaa:
 
- - "add" lisää viitteen (toimii, listaa annettuihin kenttiin tiedot ja ohjelma tulostaa lisätyn liitteen)
- - "remove" poistaa viitteen (toimii, poistaa viitteen annetun avaimen perusteella)
- - "edit" muokkaa viitettä (toimii, avaimen perusteella valitaan viite ja sen jokaista attribuuttia voi muokata)
- - "list" listaa viitteet (toimii, listaa kaikki olemassaolevat liitteet)
- - "search" vie viitteet tiedostoon (toimii, viitteitä voi hakea eri attribuuttien perusteella) 
+ - "add" lisää viitteen (listaa annettuihin kenttiin tiedot ja ohjelma tulostaa lisätyn liitteen)
+ - "remove" poistaa viitteen (poistaa viitteen annetun avaimen perusteella)
+ - "edit" muokkaa viitettä (avaimen perusteella valitaan viite ja sen jokaista attribuuttia voi muokata)
+ - "list" listaa viitteet (listaa kaikki olemassaolevat liitteet)
+ - "search" vie viitteet tiedostoon (viitteitä voi hakea eri attribuuttien perusteella) 
  - "exit" poistuu ohjelmasta
 
