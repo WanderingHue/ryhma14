@@ -35,7 +35,7 @@ class Export:
         if hasattr(reference, "publisher"):
             content += f"    publisher = {{{reference.publisher}}},\n"
 
-        content = content.rstrip(",\n") + "\n}\n"
+        content = content.rstrip(",\n") + "\n}\n\n"
         return content
 
     def write_bib(self, reference):
@@ -83,7 +83,7 @@ class Export:
                 depth -= 1
 
                 if depth == 0:
-                    return content[start:i + 1] + "\n"
+                    return content[start:i + 1] + "\n\n"
 
         return None
 
@@ -214,7 +214,7 @@ class Export:
         with open(self.filepath, "r", encoding="utf-8") as file:
             content = file.read()
 
-        content = content.replace(viite + "\n", "")
+        content = content.replace(viite, "")
 
         with open(self.filepath, "w", encoding="utf-8") as file:
             file.write(content)
