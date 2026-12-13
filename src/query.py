@@ -26,7 +26,7 @@ class Query:
     def action_choose(self, action, ref_list):
         """Funktio viitteen valintaan"""
         self.action_list(ref_list)
-        user_input = input(f"Which would you like to {action}?\n> ")
+        user_input = input(f"Which would you like to {action}?\nType reference key to {action} or 'done' to go back to actions.\n> ")
         return user_input
 
     def action_add(self):
@@ -161,7 +161,7 @@ class Query:
             print(f"{attr}: {getattr(viite, attr)}")
 
         # tarkistetaan että attribuutti löytyy tai annettiin "done"
-        print("\nEdit attribute with 'Attribute:Value'\nEnter 'done' to exit\n")
+        print("\nEdit attribute with 'Attribute:Value'\nType 'done' to stop editing\n")
         while True:
             user_input = input("Your input?\n> ").lower()
 

@@ -39,24 +39,31 @@ def main():
             export.add_newlines()
 
         if action == "remove":
-            ref_list = export.get_all()
-            to_remove = query.action_remove(ref_list)
-            viite = export.find_bib_entry(to_remove)
-            export.remove(viite)
-            export.add_newlines()
-
-        if action == "edit":
-            ref_list = export.get_all()
-            query.edit_notice()
-
-            stop = False
             while True:
-                if stop is True:
+                ref_list = export.get_all()
+                to_remove = query.action_remove(ref_list)
+
+                # palataan alkuun jos syöte done
+                if to_remove.lower() == "done":
                     break
 
+                # tarkistetaan, löytyikö annettua avainta
+                if not any(ref["key"] == to_remove for ref in ref_list):
+                    print("[Invalid Reference]")
+                    continue
+                
+                viite = export.find_bib_entry(to_remove)
+                export.remove(viite)
+                export.add_newlines()
+
+        if action == "edit":
+            query.edit_notice()
+
+            while True:
+                ref_list = export.get_all()
                 to_edit = query.action_edit(ref_list)
 
-                if to_edit == "done":
+                if to_edit.lower() == "done":
                     break
 
                 vanha_viite = export.find_bib_entry(to_edit)
@@ -66,14 +73,20 @@ def main():
                     continue
 
                 viite = export.bib_string_to_object(vanha_viite)
+
+                edited = False
+
                 while True:
                     attr = query.choose_attr(viite)
 
                     if attr[0] == "done":
-                        stop = True
                         break
+
                     viite.update(attr[0], attr[1].strip())
-            export.edit(viite, vanha_viite)
+                    edited = True
+
+                if edited:
+                    export.edit(viite, vanha_viite)
 
         if action == "list":
             query.action_list(export.get_all())
