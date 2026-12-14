@@ -126,7 +126,7 @@ def main():
                 for viite in viitteet:
                     viite_arvo = viite[args["tag"]].split(", ")
 
-                    for arvo in viite_arvo
+                    for arvo in viite_arvo:
                         if args["input"].lower() == arvo.lower():
                             matching.append(viite)
             # Listaa sopivat viitteet.
