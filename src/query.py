@@ -1,6 +1,5 @@
 from export import Export
 
-
 class Query:
     """Luokka, joka vuorovaikuttaa käyttäjän kanssa ja kerää syötteet. Ei validoi."""
 
@@ -8,15 +7,10 @@ class Query:
         self.actions = actions
         self.export = Export()
 
-    def welcome(self):
-        """Tervehtii käyttäjää"""
-        print("Welcome user, \n")
-
     def ask_action(self, actions):
         """Kysyy käyttäjältä toimintaa"""
         print(f"Available actions: \n[{', '.join(actions)}]\n")
-        query = "What would you like to do?\n> "
-        action = input(query)
+        action = input("What would you like to do?\n> ").strip().lower()
 
         if action not in self.actions:
             print("[Unknown action]\n")
@@ -26,55 +20,58 @@ class Query:
     def action_choose(self, action, ref_list):
         """Funktio viitteen valintaan"""
         self.action_list(ref_list)
-        user_input = input(f"Which would you like to {action}?\nType reference key to {action} or 'done' to go back to actions.\n> ")
+        user_input = input(f"Type reference key to {action} or 'done' to go back to actions.\n> ")
         return user_input
 
     def action_add(self):
         """Funktio lisäämistoiminnolle"""
         data = []
-        print("\nInput required information of the reference...")
 
         # Ei kapitalisoida. Voidaan tehdä viitetietojen käsittelystä
         # case-insensitive.
-        while True:
-            reference_type = input("Reference Type: ")
-            supported_types = ["article", "inproceedings", "book"]
-            if reference_type in supported_types:
-                data.append(reference_type)
-                break
+        supported_types = ["article", "inproceedings", "book"]
+        print(f"Supported reference types [{', '.join(supported_types)}]")
 
-            print(
-                f"\nGiven reference type not supported. \nSupported types are: {supported_types}.")
+        while True:
+            reference_type = input("Reference Type: ").strip().lower()
+
+            if reference_type not in supported_types:
+                print(f"[Unknown Type]")
+                continue
+
+            data.append(reference_type)
+            break
 
         while True:
             key = input("Key: ")
 
-            if self.export.validate_key(key):
-                data.append(key)
-                break
-            else:
-                print(
-                    "\nInvalid key. Already exists or contains invalid characters. Please try again.")
+            if not self.export.validate_key(key):
+                print("\nInvalid key. Already exists or contains invalid characters. Please try again.")
+                continue
 
-        data.append(input("Author: "))
-        data.append(input("Title: "))
-        data.append(input("Publication Year: "))
+            data.append(key)
+            break
+
+        data.append(input("Author: ").strip())
+        data.append(input("Title: ").strip())
+        data.append(self.validate_integer(input("Publication Year: ").strip()))
 
         if data[0] == "inproceedings":
-            data.append(input("Booktitle: "))
-        else:
-            if data[0] == "book":
-                data.append(input("Publisher: "))
-            else:
-                data.append(input("Journal: "))
-                data.append(input("Volume: "))
-                data.append(input("Pages: "))
+            data.append(input("Booktitle: ").strip())
+        if data[0] == "book":
+            data.append(input("Publisher: ").strip())
+        if data[0] == "article":
+            data.append(input("Journal: ").strip())
+            data.append(self.validate_integer(input("Volume: ").strip()))
+            data.append(input("Pages: ").strip())
 
         return data
 
     def action_remove(self, ref_list):
         """Funktio poistamis toiminnolle"""
-        return self.action_choose("remove", ref_list)
+        to_remove = self.action_choose("remove", ref_list)
+        print(f"[Reference Successfully Removed]\n")
+        return to_remove
 
     def action_search(self):
         """Listaus rajausten kautta"""
@@ -86,7 +83,7 @@ class Query:
         args = {}
         # Kysy kunnes käyttäjä antaa validin tagin.
         while True:
-            user_input = input("Which tag to be used for searching?\n> ")
+            user_input = input("Which tag to be used for searching?\n> ").strip().lower()
             if user_input not in tags:
                 print("[Unknown tag]\n")
                 continue
@@ -108,13 +105,11 @@ class Query:
 
                 condition = user_input[0]
                 # Tarkista eka numero
-                args["num1"] = self.validate_integer(
-                    user_input[1], "First Number")
+                args["num1"] = self.validate_integer(user_input[1], "First Number")
 
                 # Jos ehto on "between", tarkista myös toinen numero
                 if condition == "between":
-                    args["num2"] = self.validate_integer(
-                        user_input[2], "Second Number")
+                    args["num2"] = self.validate_integer(user_input[2], "Second Number")
 
                 # Muuten onko ehto validi?
                 elif condition not in conditions:
@@ -168,25 +163,24 @@ class Query:
         # tarkistetaan että attribuutti löytyy tai annettiin "done"
         print("\nEdit attribute with 'Attribute:Value'\nType 'done' to stop editing\n")
         while True:
-            user_input = input("Your input?\n> ").lower()
+            user_input = input("Your input?\n> ").strip().split(":")
 
-            if user_input == "done":
+            if user_input[0] == "done":
                 print("")
                 return ["done"]
 
-            if ":" not in user_input or not user_input.split(":", 1)[1]:
-                print("[Invalid format. Use Attribute:Value]\n")
+            if len(user_input) < 2:
+                print("[Invalid Syntax]")
                 continue
 
-            attr, value = user_input.split(":", 1)
-
-            if attr not in attributes[viite.type]:
+            if user_input[0].lower() not in attributes[viite.type]:
                 print("[Unknown attribute]\n")
                 continue
 
-            return [attr, value]
+            # Palauta Attribuutti ja sen arvo.
+            return [user_input[0].lower(), user_input[1]]
 
-    def validate_integer(self, user_input: str, target="Input"):
+    def validate_integer(self, user_input: str, target=""):
         """
         Tarkistaa, että vastaus on kokonaisluku.
         Jos ei, niin kysyy uutta kokonaislukua
@@ -196,8 +190,8 @@ class Query:
         accepted = tmp.isnumeric()
 
         while not accepted:
-            print(f"[{target}]: Not an integer\n"
-                  f"Type a new value for {target}: \n> ")
-            if user_input.isnumeric():
+            print(f"{target}[Not an Integer]")
+            tmp = input("Type new value: ")
+            if tmp.isnumeric():
                 accepted = True
         return int(tmp)

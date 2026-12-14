@@ -11,7 +11,7 @@ def main():
     # Tarvittavat oliot
     export = Export()
     query = Query(actions)
-    query.welcome()
+    print("Welcome user, \n")
 
     # Sovellussilmukka
     while True:
@@ -43,10 +43,6 @@ def main():
                 ref_list = export.get_all()
                 to_remove = query.action_remove(ref_list)
 
-                # palataan alkuun jos syöte done
-                if to_remove.lower() == "done":
-                    break
-
                 # tarkistetaan, löytyikö annettua avainta
                 if not any(ref["key"] == to_remove for ref in ref_list):
                     print("[Invalid Reference]")
@@ -54,15 +50,20 @@ def main():
                 viite = export.find_bib_entry(to_remove)
                 export.remove(viite)
                 export.add_newlines()
+                break
 
         if action == "edit":
             query.edit_notice()
 
+            stop = False
             while True:
+                if stop == True:
+                    break
+
                 ref_list = export.get_all()
                 to_edit = query.action_edit(ref_list)
 
-                if to_edit.lower() == "done":
+                if to_edit == "done":
                     break
 
                 vanha_viite = export.find_bib_entry(to_edit)
@@ -79,6 +80,7 @@ def main():
                     attr = query.choose_attr(viite)
 
                     if attr[0] == "done":
+                        stop = True
                         break
 
                     viite.update(attr[0], attr[1].strip())
@@ -114,8 +116,9 @@ def main():
                     viite_arvo = int(viite[args["tag"]])
 
                     # Jos ehto on between
-                    if args["condition"] == "between" and viite_arvo in range(num1, num2):
-                        matching.append(viite)
+                    if args["condition"] == "between":
+                        if viite_arvo in range(num1, num2):
+                            matching.append(viite)
                         continue
 
                     # Muuten käy muu ehto.
@@ -124,13 +127,22 @@ def main():
 
             else:
                 for viite in viitteet:
+                    # Jos viitteellä ei ole kyseistä tägiä, skippaa.
+                    if not viite.get(args["tag"]):
+                        continue
+
+                    # Muuten jaottele sisältö osiin.
                     viite_arvo = viite[args["tag"]].split(", ")
 
+                    # Käy haetun tagin kaikkiarvot läpi
                     for arvo in viite_arvo:
                         if args["input"].lower() == arvo.lower():
                             matching.append(viite)
             # Listaa sopivat viitteet.
-            query.action_list(matching)
+            if len(matching) == 0:
+                print("[None Found]")
+            else:
+                query.action_list(matching)
 
 
 if __name__ == "__main__":
