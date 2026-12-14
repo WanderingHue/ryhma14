@@ -124,9 +124,11 @@ def main():
 
             else:
                 for viite in viitteet:
-                    viite_arvo = viite[args["tag"]]
-                    if args["input"] == viite_arvo:
-                        matching.append(viite)
+                    viite_arvo = viite[args["tag"]].split(", ")
+
+                    for arvo in viite_arvo
+                        if args["input"].lower() == arvo.lower():
+                            matching.append(viite)
             # Listaa sopivat viitteet.
             query.action_list(matching)
 
