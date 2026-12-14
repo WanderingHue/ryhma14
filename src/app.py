@@ -57,7 +57,7 @@ def main():
 
             stop = False
             while True:
-                if stop == True:
+                if stop is True:
                     break
 
                 ref_list = export.get_all()

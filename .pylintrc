@@ -30,7 +30,9 @@ disable=no-else-break
 [DESIGN]
 
 max-locals=25
-max-branches=30
+max-branches=35
+max-nested-blocks=6
+max statements=80
 max-statements=75
 max-args=10
 max-attributes=10

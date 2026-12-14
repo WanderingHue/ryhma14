@@ -36,7 +36,7 @@ class Query:
             reference_type = input("Reference Type: ").strip().lower()
 
             if reference_type not in supported_types:
-                print(f"[Unknown Type]")
+                print("[Unknown Type]")
                 continue
 
             data.append(reference_type)
@@ -70,7 +70,7 @@ class Query:
     def action_remove(self, ref_list):
         """Funktio poistamis toiminnolle"""
         to_remove = self.action_choose("remove", ref_list)
-        print(f"[Reference Successfully Removed]\n")
+        print("[Reference Successfully Removed]\n")
         return to_remove
 
     def action_search(self):
