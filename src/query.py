@@ -43,9 +43,10 @@ class Query:
             break
 
         while True:
-            key = input("Key: ").lower()
+            key = input("Key: ")
+            key_test = key.lower()
 
-            if not self.export.validate_key(key):
+            if not self.export.validate_key(key_test):
                 print("\nInvalid key. Already exists or contains invalid characters. Please try again.")
                 continue
 
