@@ -51,7 +51,6 @@ def main():
                 if not any(ref["key"] == to_remove for ref in ref_list):
                     print("[Invalid Reference]")
                     continue
-                
                 viite = export.find_bib_entry(to_remove)
                 export.remove(viite)
                 export.add_newlines()
