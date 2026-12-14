@@ -43,6 +43,9 @@ def main():
                 ref_list = export.get_all()
                 to_remove = query.action_remove(ref_list)
 
+                if to_remove == "done":
+                    break
+
                 # tarkistetaan, löytyikö annettua avainta
                 if not any(ref["key"] == to_remove for ref in ref_list):
                     print("[Invalid Reference]")
