@@ -101,6 +101,11 @@ class Query:
 
             while True:
                 user_input = input("Your input: ").split(' ')
+
+                if len(user_input) < 2:
+                    print("[At least 2 arguments required separated by a whitespace]")
+                    continue
+
                 condition = user_input[0]
                 # Tarkista eka numero
                 args["num1"] = self.validate_integer(
