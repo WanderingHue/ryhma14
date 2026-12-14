@@ -147,7 +147,7 @@ class Export:
         palauttaa true jos avain ok
         """
         with open(self.filepath, "r", encoding="utf-8") as f:
-            content = f.read()
+            content = f.read().lower()
         rkey = f"{{{key},\n"
         return key.isalnum() and rkey not in content
 
